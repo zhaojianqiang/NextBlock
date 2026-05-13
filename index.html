@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
+  <title>NextBlock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="mainMenu">
+    <div class="menu-container">
+      <h1 class="menu-title">NEXTBLOCK</h1>
+
+      <div class="menu-section">
+        <div class="menu-section-title" data-i18n="selectMode">选择模式</div>
+        <div class="mode-list">
+          <div class="mode-card" data-mode="classic">
+            <div class="mode-card-name" data-i18n="classic">经典</div>
+            <div class="mode-card-desc" data-i18n="classicDesc">经典俄罗斯方块玩法</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <div class="menu-section-title" data-i18n="language">语言 / Language</div>
+        <div class="lang-selector">
+          <button class="lang-btn" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <button id="startBtn" class="start-btn" data-i18n="startGame">开始游戏</button>
+    </div>
+  </div>
+
+  <div id="gameScreen" class="hidden">
+    <header>
+      <h1>NEXTBLOCK</h1>
+    </header>
+
+    <div class="game-wrapper">
+      <aside class="side-panel left-panel">
+        <div class="score-box">
+          <div class="label" data-i18n="score">分数</div>
+          <div class="value" id="score">0</div>
+        </div>
+        <div class="level-box">
+          <div class="label" data-i18n="level">等级</div>
+          <div class="value" id="level">1</div>
+        </div>
+        <div class="lines-box">
+          <div class="label" data-i18n="lines">行数</div>
+          <div class="value" id="lines">0</div>
+        </div>
+      </aside>
+
+      <main class="game-area">
+        <canvas id="gameCanvas"></canvas>
+        <div id="gameOverlay" class="game-overlay hidden">
+          <div class="overlay-content">
+            <div id="overlayTitle" class="overlay-title"></div>
+            <div id="overlayScore" class="overlay-score"></div>
+            <button id="restartBtn" class="restart-btn" data-i18n="restart">重新开始</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="side-panel right-panel">
+        <div class="next-box">
+          <div class="label" data-i18n="next">下一个</div>
+          <canvas id="nextCanvas"></canvas>
+        </div>
+        <div class="controls-box">
+          <div class="label" data-i18n="controls">操作</div>
+          <div class="control-hint"><span>←→</span> <span data-i18n="move">移动</span></div>
+          <div class="control-hint"><span>↑</span> <span data-i18n="rotate">旋转</span></div>
+          <div class="control-hint"><span>↓</span> <span data-i18n="softDrop">软降</span></div>
+          <div class="control-hint"><span>Space</span> <span data-i18n="hardDrop">硬降</span></div>
+          <div class="control-hint"><span>P</span> <span data-i18n="pause">暂停</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="menu.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
